@@ -1,18 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-N929BDCW');</script>
-  <!-- End Google Tag Manager -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="google-site-verification" content="3HMY1uCRwIQfTPYY9Co2RPtgQaSwjlASg_ZkjpP1ZN4" />
-  <title>Corentin Lucas — PhD Bioinformatics</title>
-  <meta name="description" content="PhD candidate in bioinformatics at INRIA / University of Rennes, France. Research on MRI and microbiome data analysis for medical conditions." />
 
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -21,6 +11,15 @@
   'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
   })(window,document,'script','dataLayer','GTM-N929BDCW');</script>
   <!-- End Google Tag Manager -->
+
+  <meta name="google-site-verification" content="3HMY1uCRwIQfTPYY9Co2RPtgQaSwjlASg_ZkjpP1ZN4" />
+  <title>Corentin Lucas — PhD in Bioinformatics</title>
+  <meta name="description" content="PhD in bioinformatics (Inria / Université de Rennes): machine learning and statistics on small medical cohorts, MRI and gut microbiome data. Open to new positions." />
+
+  <!-- Link previews (LinkedIn, e-mail, messaging apps) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Corentin Lucas — PhD in Bioinformatics" />
+  <meta property="og:description" content="Machine learning and statistics on small medical cohorts (MRI, gut microbiome). Open to data science, bioinformatics and biostatistics roles." />
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -43,6 +42,8 @@
       --c-accent-light: #e8f1fb;
       --c-tag-bg: #f0f0ec;
       --c-tag-text: #3a3a38;
+      --c-open: #23714f;
+      --c-open-bg: #e9f5ee;
     }
 
     body {
@@ -51,16 +52,25 @@
       color: var(--c-text);
       font-size: 15px;
       line-height: 1.6;
-      max-width: 80%; overflow-x: hidden;
-      margin: 0 auto; padding: 2rem 0;
     }
 
-    .page { max-width: 720px; margin: 0 auto; padding: 3.5rem 1.5rem 5rem; }
+    .page { max-width: 720px; margin: 0 auto; padding: 0 1.5rem 5rem; }
+
+    /* HEADER — stays pinned while scrolling on screens tall enough for it */
+    .site-header {
+      background: var(--c-bg);
+      padding-top: 2rem;
+      margin-bottom: 2.5rem;
+      z-index: 100;
+    }
+    @media (min-width: 541px) and (min-height: 820px) {
+      .site-header { position: sticky; top: 0; }
+    }
 
     /* HERO */
     .hero {
       display: flex; gap: 2rem; align-items: flex-start;
-      margin-bottom: 3rem; padding-bottom: 3rem;
+      padding-bottom: 1.5rem;
       border-bottom: 0.5px solid var(--c-border);
     }
 
@@ -69,6 +79,12 @@
       background: linear-gradient(135deg, #1a5c96 0%, #2a8a7a 100%);
       display: flex; align-items: center; justify-content: center;
       font-family: 'DM Serif Display', serif; font-size: 26px; color: white; letter-spacing: -1px;
+      position: relative; overflow: hidden;
+    }
+    /* Profile photo: covers the initials when photo.jpg exists next to index.html */
+    .avatar img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: center 25%;
     }
 
     .hero-text h1 {
@@ -79,12 +95,23 @@
 
     .hero-text .role {
       font-size: 14px; color: var(--c-accent); font-weight: 500;
-      text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.75rem;
+      text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.5rem;
     }
 
     .hero-text p {
-      font-size: 15px; color: var(--c-muted); max-width: 500px;
-      line-height: 1.7; margin-bottom: 1rem;
+      font-size: 15px; color: var(--c-muted); max-width: 560px;
+      line-height: 1.7; margin-bottom: 0.85rem;
+    }
+
+    .open-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 13px; font-weight: 500; color: var(--c-open);
+      background: var(--c-open-bg); border-radius: 20px;
+      padding: 4px 12px; margin-bottom: 0.85rem;
+    }
+    .open-badge::before {
+      content: ""; width: 7px; height: 7px; border-radius: 50%;
+      background: currentColor; flex-shrink: 0;
     }
 
     .links { display: flex; gap: 0.75rem; flex-wrap: wrap; }
@@ -108,8 +135,9 @@
       padding-bottom: 0.5rem; border-bottom: 0.5px solid var(--c-border);
     }
 
-    /* ABOUT */
+    /* ABOUT / LOOKING FOR */
     .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .about-grid .wide { grid-column: 1 / -1; }
 
     .about-card {
       background: var(--c-surface); border: 0.5px solid var(--c-border);
@@ -118,16 +146,35 @@
     .about-card .label { font-size: 12px; color: var(--c-muted); margin-bottom: 4px; }
     .about-card .value { font-size: 14px; font-weight: 500; color: var(--c-text); line-height: 1.5; }
 
+    .card-list { list-style: none; }
+    .card-list li { font-size: 14px; font-weight: 500; line-height: 1.5; padding: 2px 0; }
+
     /* PUBLICATIONS */
     .pub {
       padding: 1.1rem 0; border-bottom: 0.5px solid var(--c-border);
       display: grid; grid-template-columns: 1fr auto; gap: 0.5rem; align-items: start;
     }
     .pub:last-child { border-bottom: none; }
-    .pub-title { font-size: 14px; font-weight: 500; color: var(--c-text); margin-bottom: 3px; line-height: 1.4; }
+    .pub-title {
+      display: block; font-size: 14px; font-weight: 500; color: var(--c-text);
+      margin-bottom: 3px; line-height: 1.4; text-decoration: none;
+    }
+    a.pub-title:hover { color: var(--c-accent); text-decoration: underline; }
     .pub-authors { font-size: 13px; color: var(--c-muted); margin-bottom: 4px; font-style: italic; }
+    .pub-authors strong { font-weight: 500; color: var(--c-text); }
     .pub-journal { font-size: 12px; color: var(--c-accent); font-weight: 500; }
     .pub-year { font-size: 12px; color: var(--c-muted); font-weight: 500; white-space: nowrap; margin-top: 1px; }
+
+    .pub-links { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    .pub-link {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 12px; font-weight: 500; padding: 2px 10px;
+      border-radius: 10px; border: 0.5px solid var(--c-border);
+      background: var(--c-surface); color: var(--c-text); text-decoration: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .pub-link:hover { border-color: var(--c-accent); background: var(--c-accent-light); color: var(--c-accent); }
+    .pub-link i { font-size: 13px; }
 
     /* PROJECTS */
     .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
@@ -137,11 +184,12 @@
       border-radius: 12px; padding: 1.1rem;
       transition: border-color 0.15s;
     }
-    .project-card:hover { border-color: var(--c-accent); }
+    .project-card.linked:hover { border-color: var(--c-accent); }
     .project-card a { text-decoration: none; color: inherit; display: block; }
 
     .project-header { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
-    .project-icon { font-size: 18px; color: var(--c-accent); }
+    .project-header .ti { margin-left: auto; font-size: 15px; color: var(--c-muted); }
+    .project-card.linked:hover .project-header .ti { color: var(--c-accent); }
     .project-name { font-size: 14px; font-weight: 500; }
     .project-desc { font-size: 13px; color: var(--c-muted); line-height: 1.5; margin-bottom: 10px; }
 
@@ -150,8 +198,11 @@
       font-size: 11px; font-weight: 500; padding: 2px 8px;
       border-radius: 10px; background: var(--c-tag-bg); color: var(--c-tag-text);
     }
+    .tag.note { background: var(--c-accent-light); color: var(--c-accent); }
 
     /* SKILLS */
+    .skill-group + .skill-group { margin-top: 1.1rem; }
+    .skill-group-label { font-size: 12px; color: var(--c-muted); margin-bottom: 0.5rem; }
     .skills-grid { display: flex; flex-wrap: wrap; gap: 7px; }
 
     .skill-pill {
@@ -180,19 +231,12 @@
     }
 
     @media (max-width: 540px) {
-      .hero { flex-direction: column; gap: 1rem; }
+      .page { padding: 0 1.25rem 4rem; }
+      .site-header { padding-top: 1.75rem; margin-bottom: 2rem; }
+      .hero { flex-direction: column; gap: 1rem; padding-bottom: 1.5rem; }
+      .avatar { width: 64px; height: 64px; font-size: 22px; }
       .about-grid, .projects { grid-template-columns: 1fr; }
     }
-
-    .fixed_header{
-      top: 0;
-      width: 100%;
-      background:white;
-      color: white;
-      position:fixed;
-      z-index:100;
-    }
- 
   </style>
 </head>
 
@@ -202,52 +246,82 @@
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N929BDCW"
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
+
   <div class="page">
 
-    <div class="fixed_header">
- 
+    <header class="site-header">
       <div class="hero">
-          <div class="avatar">CL</div>
-          <div class="hero-text">
-            <div class="role">PhD Candidate · Bioinformatics</div>
-            <h1>Corentin Lucas</h1>
-            <p>Developing computational methods to analyze MRI and microbiome data linked to medical conditions, particularly on reduced datasets. Based at University of Rennes, France.</p>
-            <div class="links">
-              <a class="link-chip" href="https://github.com/CoLucas22" target="_blank" rel="noopener">
-                <i class="ti ti-brand-github" aria-hidden="true"></i> GitHub
-              </a>
-              <a class="link-chip" href="https://www.linkedin.com/in/corentin-lucas-882999202/" target="_blank" rel="noopener">
-                <i class="ti ti-brand-linkedin" aria-hidden="true"></i> LinkedIn
-              </a>
-              <a class="link-chip" href="https://orcid.org/0009-0006-5243-2931" target="_blank" rel="noopener">
-                <i class="ti ti-id-badge" aria-hidden="true"></i> ORCID
-              </a>
-            </div>
+        <div class="avatar" aria-hidden="true">
+          CL
+          <!-- Photo: put photo.jpg next to index.html; the initials stay visible if the file is missing -->
+          <img src="photo.jpg" alt="" onerror="this.remove()" />
+        </div>
+        <div class="hero-text">
+          <div class="role">PhD in Bioinformatics</div>
+          <h1>Corentin Lucas</h1>
+          <p>Machine learning and statistics on small medical cohorts. PhD thesis on Crohn's disease: sequence-robust MRI asymmetry measures to detect anoperineal lesions, and ensemble differential abundance analysis of gut microbiome data.</p>
+          <div class="open-badge">Open to data &amp; bioinformatics roles</div>
+          <div class="links">
+            <a class="link-chip" href="https://github.com/CoLucas22" target="_blank" rel="noopener">
+              <i class="ti ti-brand-github" aria-hidden="true"></i> GitHub
+            </a>
+            <a class="link-chip" href="https://www.linkedin.com/in/corentin-lucas-882999202/" target="_blank" rel="noopener">
+              <i class="ti ti-brand-linkedin" aria-hidden="true"></i> LinkedIn
+            </a>
+            <a class="link-chip" href="https://orcid.org/0009-0006-5243-2931" target="_blank" rel="noopener">
+              <i class="ti ti-id-badge" aria-hidden="true"></i> ORCID
+            </a>
           </div>
         </div>
       </div>
-
+    </header>
 
     <!-- ABOUT -->
     <section>
-      <div style="height: 220px;"></div>
       <div class="section-label">About</div>
       <div class="about-grid">
+        <div class="about-card wide">
+          <div class="label">Thesis topic</div>
+          <div class="value">Machine learning on small medical cohorts, applied to Crohn's disease (pelvic MRI and gut microbiome data)</div>
+        </div>
         <div class="about-card">
           <div class="label">Institution</div>
-          <div class="value">INRIA / Université University of Rennes, France / IRISA</div>
+          <div class="value">Inria / Université de Rennes / IRISA (BioGraphs team)</div>
         </div>
         <div class="about-card">
           <div class="label">Supervisors</div>
           <div class="value">Pr. Emmanuelle Becker<br>Pr. Yann Le Cunff</div>
         </div>
         <div class="about-card">
-          <div class="label">PhD started</div>
-          <div class="value">October 2023</div>
+          <div class="label">PhD (defended)</div>
+          <div class="value">October 2023 – November 2026</div>
         </div>
         <div class="about-card">
           <div class="label">Funding</div>
-          <div class="value">INRIA</div>
+          <div class="value">Inria</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOOKING FOR -->
+    <section>
+      <div class="section-label">Looking for</div>
+      <div class="about-grid">
+        <div class="about-card">
+          <div class="label">Roles</div>
+          <div class="value">Data scientist, data analyst, data manager, bioinformatician, biostatistician</div>
+        </div>
+        <div class="about-card">
+          <div class="label">Sectors</div>
+          <div class="value">Health &amp; biotech, agri-food, public research institutes, and beyond</div>
+        </div>
+        <div class="about-card">
+          <div class="label">Location</div>
+          <div class="value">Rennes preferred; Brittany, Pays de la Loire or Paris; remote-friendly</div>
+        </div>
+        <div class="about-card">
+          <div class="label">Contract</div>
+          <div class="value">Permanent or fixed-term (CDI / CDD)</div>
         </div>
       </div>
     </section>
@@ -257,21 +331,19 @@
       <div class="section-label">Publications</div>
       <div class="pub">
         <div>
-          <div class="pub-title">Sequence-robust MRI asymmetry measures for the detection of anoperineal lesions in Crohn's disease on axial pelvic MRI scans.</div>
-          <div class="pub-authors">C. Lucas, M. Bontonou, M. Aubry, E. Ogier-Denis, G. Bouguen, E. Becker, Y. Le Cunff</div>
-          <div class="pub-journal">To be accepted · PLOS One</div>
+          <a class="pub-title" href="https://doi.org/10.1371/journal.pone.0340243" target="_blank" rel="noopener">Sequence-robust MRI asymmetry measures for the detection of anoperineal lesions in Crohn's disease on axial pelvic MRI scans</a>
+          <div class="pub-authors"><strong>C. Lucas</strong>, M. Bontonou, M. Aubry, E. Ogier-Denis, G. Bouguen, E. Becker, Y. Le Cunff</div>
+          <div class="pub-journal">PLOS One 21(7): e0340243 · doi:10.1371/journal.pone.0340243</div>
+          <div class="pub-links">
+            <a class="pub-link" href="https://doi.org/10.1371/journal.pone.0340243" target="_blank" rel="noopener">
+              <i class="ti ti-file-text" aria-hidden="true"></i> Article (open access)
+            </a>
+            <a class="pub-link" href="https://github.com/CoLucas22/MRI_Asymmetry_Analysis_Pipeline" target="_blank" rel="noopener">
+              <i class="ti ti-brand-github" aria-hidden="true"></i> Code
+            </a>
+          </div>
         </div>
         <div class="pub-year">2026</div>
-      </div>
-    </section>
-
-<!-- TEACHING -->
-    <section>
-      <div class="section-label">Teaching</div>
-      <div class="about-card">
-        <div class="label">2024-2025</div>
-        <div class="value">Practical work for Statistics and Data Analysis course, University of Rennes (Master level)</div>
-        <div class="value">Practical work for Web Semantic course, University of Rennes (Master level)</div>
       </div>
     </section>
 
@@ -279,47 +351,88 @@
     <section>
       <div class="section-label">Projects</div>
       <div class="projects">
-        <div class="project-card">
+        <div class="project-card linked">
           <a href="https://github.com/CoLucas22/MRI_Asymmetry_Analysis_Pipeline" target="_blank" rel="noopener">
             <div class="project-header">
               <span class="project-name">MRI Asymmetry Analysis</span>
+              <i class="ti ti-arrow-up-right" aria-hidden="true"></i>
             </div>
-            <div class="project-desc">Pipeline for analyzing MRI asymmetry in Crohn's disease patients.</div>
+            <div class="project-desc">Pipeline computing sequence-robust asymmetry measures on axial pelvic MRI to detect and locate anoperineal lesions in Crohn's disease. Code of the PLOS One paper.</div>
             <div class="tags">
               <span class="tag">Python</span><span class="tag">R</span><span class="tag">DICOM</span>
             </div>
           </a>
         </div>
-        <div class="project-card">
-          <a href="https://github.com/CoLucas22/Robust_Analysis_of_Microbiome_Data" target="_blank" rel="noopener">
+        <div class="project-card linked">
+          <a href="https://github.com/CoLucas22/MRI_Asymmetry_UI" target="_blank" rel="noopener">
             <div class="project-header">
-              <span class="project-name">Microbiome Data Analysis</span>
+              <span class="project-name">MRI Asymmetry UI</span>
+              <i class="ti ti-arrow-up-right" aria-hidden="true"></i>
             </div>
-            <div class="project-desc">Robust statistical methods for microbiome data on small clinical cohorts.</div>
+            <div class="project-desc">Streamlit interface to the pipeline: DICOM upload and preview, preprocessing, feature extraction and classification runs, browsing of figures and result tables.</div>
             <div class="tags">
-              <span class="tag">Python</span><span class="tag">R</span><span class="tag">ML</span>
+              <span class="tag">Python</span><span class="tag">Streamlit</span><span class="tag">pydicom</span>
             </div>
           </a>
+        </div>
+        <div class="project-card">
+          <div class="project-header">
+            <span class="project-name">Microbiome Data Analysis</span>
+          </div>
+          <div class="project-desc">Ensemble differential abundance analysis of gut microbiome data in a Crohn's disease cohort: DESeq2, ANCOM-BC2, ALDEx2, MaAsLin3 and LEfSe combined into consensus signatures across resamplings.</div>
+          <div class="tags">
+            <span class="tag">R</span><span class="tag">Python</span><span class="tag">ML</span><span class="tag note">Manuscript in preparation</span>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- SKILLS -->
     <section>
-      <div class="section-label">Skills & tools</div>
-      <div class="skills-grid">
-        <span class="skill-pill accent">Python</span>
-        <span class="skill-pill accent">R</span>
-        <span class="skill-pill accent">Bash</span>
-        <span class="skill-pill">Git</span>
-        <span class="skill-pill">SQL</span>
-        <span class="skill-pill">Machine Learning</span>
-        <span class="skill-pill">Network Biology</span>
-        <span class="skill-pill">Data Visualization</span>
-        <span class="skill-pill">MRI Analysis (DICOM)</span>
-        <span class="skill-pill">Microbiome Analysis</span>
-        <span class="skill-pill">Metabolic Pathways</span>
-        <span class="skill-pill">SNDS Data Access</span>
+      <div class="section-label">Skills &amp; tools</div>
+      <div class="skill-group">
+        <div class="skill-group-label">Programming</div>
+        <div class="skills-grid">
+          <span class="skill-pill accent">Python</span>
+          <span class="skill-pill accent">R</span>
+          <span class="skill-pill accent">Bash</span>
+          <span class="skill-pill">SQL</span>
+          <span class="skill-pill">Git</span>
+          <span class="skill-pill">Streamlit</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-label">Data science &amp; statistics</div>
+        <div class="skills-grid">
+          <span class="skill-pill">Machine Learning</span>
+          <span class="skill-pill">Feature selection for small cohorts</span>
+          <span class="skill-pill">Differential abundance analysis</span>
+          <span class="skill-pill">Biostatistics</span>
+          <span class="skill-pill">Data Visualization</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-label">Biomedical data</div>
+        <div class="skills-grid">
+          <span class="skill-pill">MRI Analysis (DICOM)</span>
+          <span class="skill-pill">Microbiome Analysis</span>
+          <span class="skill-pill">Metabolic Pathways</span>
+          <span class="skill-pill">Network Biology</span>
+          <span class="skill-pill">SNDS Data Access</span>
+          <span class="skill-pill">Ontologies &amp; Semantic Web</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEACHING -->
+    <section>
+      <div class="section-label">Teaching</div>
+      <div class="about-card">
+        <div class="label">2024–2025 · Université de Rennes, Master level</div>
+        <ul class="card-list">
+          <li>Practical work, Statistics and Data Analysis</li>
+          <li>Practical work, Semantic Web</li>
+        </ul>
       </div>
     </section>
 
@@ -331,12 +444,16 @@
         <span>"firstname dot name 22@outlook.fr"</span>
       </div>
       <div class="contact-row">
-        <i class="ti ti-building" aria-hidden="true"></i>
-        <span>IRISA UMR 6074, Campus de Beaulieu, Rennes</span>
+        <i class="ti ti-brand-linkedin" aria-hidden="true"></i>
+        <a href="https://www.linkedin.com/in/corentin-lucas-882999202/" target="_blank" rel="noopener">linkedin.com/in/corentin-lucas-882999202</a>
+      </div>
+      <div class="contact-row">
+        <i class="ti ti-map-pin" aria-hidden="true"></i>
+        <span>Rennes, France</span>
       </div>
     </section>
 
-    <div class="footer">Corentin Lucas · Updated May 2026 · Hosted on GitHub Pages</div>
+    <div class="footer">Corentin Lucas · Updated December 2026 · Hosted on GitHub Pages</div>
 
   </div>
 </body>
